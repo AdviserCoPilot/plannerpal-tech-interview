@@ -49,7 +49,7 @@ export default function ClassTable({
           </thead>
           <tbody>
             {classes.map((c) => {
-              const reg = c.registered_count;
+              const reg = Number(c.registered_count);
               const full = reg >= c.capacity;
               const registered = isRegistered(c.id);
 

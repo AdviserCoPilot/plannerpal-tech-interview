@@ -37,7 +37,7 @@ export function errorHandler(
   }
   if (err instanceof ZodError) {
     const missing = err.issues
-      .filter((i) => i.code === "invalid_type" && i.received === "undefined")
+      .filter((i) => i.code === "invalid_type" && i.input === undefined)
       .map((i) => i.path.join("."));
     const message = missing.length > 0
       ? `${missing.join(" and ")} required`
