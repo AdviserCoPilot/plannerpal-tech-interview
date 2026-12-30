@@ -31,7 +31,7 @@ export default function AdminView({ classes }: AdminViewProps) {
   return (
     <div className="space-y-6">
       {regsByClass.map((c) => {
-        const reg = c.registered_count;
+        const reg = Number(c.registered_count);
         const full = reg >= c.capacity;
 
         return (

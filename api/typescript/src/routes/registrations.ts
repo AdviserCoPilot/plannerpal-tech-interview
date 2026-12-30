@@ -8,7 +8,7 @@ export const registrationsRouter = Router();
 registrationsRouter.get(
   "/",
   asyncHandler(async (req, res) => {
-    const { parentId } = parentIdQuerySchema.parse(req.query);
+    const { parentId } = parentIdQuerySchema.parse(req.query, { reportInput: true });
     const registrations = await registrationService.findByParent(parentId);
     res.json({ registrations });
   })
@@ -24,7 +24,7 @@ registrationsRouter.get(
 registrationsRouter.post(
   "/",
   asyncHandler(async (req, res) => {
-    const { classId, parentId } = registerSchema.parse(req.body);
+    const { classId, parentId } = registerSchema.parse(req.body, { reportInput: true });
     const result = await registrationService.register(classId, parentId);
     res.status(201).json(result);
   })

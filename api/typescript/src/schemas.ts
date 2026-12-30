@@ -1,12 +1,12 @@
 import { z } from "zod";
 
 export const registerSchema = z.object({
-  classId: z.string().uuid(),
-  parentId: z.string().uuid(),
+  classId: z.guid(),
+  parentId: z.guid(),
 });
 
 export const parentIdQuerySchema = z.object({
-  parentId: z.string().uuid(),
+  parentId: z.guid(),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;

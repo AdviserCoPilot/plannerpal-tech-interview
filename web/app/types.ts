@@ -9,7 +9,7 @@ export type Class = {
   name: string;
   description: string | null;
   capacity: number;
-  registered_count: number;
+  registered_count: number | string;
   start_time: string;
   end_time: string;
 };
